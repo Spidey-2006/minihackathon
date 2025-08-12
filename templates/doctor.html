@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Doctor Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>Doctor Dashboard</header>
+<div class="container">
+    <form method="POST">
+        <input type="text" name="patient_name" placeholder="Patient Name" required>
+        <textarea name="history" placeholder="Patient History" required></textarea>
+        <textarea name="prescription" placeholder="Prescription" required></textarea>
+        <button type="submit">Save</button>
+    </form>
+    <h2>Patient Records</h2>
+    <ul>
+        {% for p in patients %}
+            <li><b>{{ p['name'] }}</b> - {{ p['history'] }} 
+            <a href="/download/{{ p['name'] }}">Download PDF</a></li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>

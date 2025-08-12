@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Patient Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>Patient Dashboard</header>
+<div class="container">
+    <form method="POST">
+        <input type="text" name="patient_name" placeholder="Your Name" required>
+        <input type="date" name="date" required>
+        <button type="submit">Book Appointment</button>
+    </form>
+    <h2>Upcoming Appointments</h2>
+    <ul>
+        {% for a in appointments %}
+            <li>{{ a['name'] }} - {{ a['date'] }}</li>
+        {% endfor %}
+    </ul>
+</div>
+</body>
+</html>
